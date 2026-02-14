@@ -1,0 +1,103 @@
+erDiagram
+    DEPARTMENT ||--o{ MAJOR : "has"
+    DEPARTMENT ||--o{ STUDENT : "has"
+    DEPARTMENT ||--o{ TEACHER : "has"
+    DEPARTMENT ||--o{ COURSE : "offers"
+
+    MAJOR ||--o{ STUDENT : "contains"
+
+    COURSE ||--o{ SECTION : "opens"
+    TEACHER ||--o{ SECTION : "teaches"
+
+    STUDENT ||--o{ ENROLLMENT : "registers"
+    SECTION ||--o{ ENROLLMENT : "receives"
+
+    COURSE ||--o{ COURSE_PREREQUISITE : "has prerequisite rule"
+    COURSE ||--o{ COURSE_PREREQUISITE : "as prerequisite"
+
+    DEPARTMENT {
+      bigint department_id PK
+      varchar dept_code UK
+      varchar dept_name UK
+      varchar office_phone
+      timestamp created_at
+    }
+
+    MAJOR {
+      bigint major_id PK
+      bigint department_id FK
+      varchar major_code UK
+      varchar major_name
+      enum degree_level
+      timestamp created_at
+    }
+
+    STUDENT {
+      bigint student_id PK
+      varchar student_no UK
+      varchar full_name
+      enum gender
+      bigint department_id FK
+      bigint major_id FK
+      smallint admission_year
+      varchar class_name
+      date date_of_birth
+      varchar email UK
+      timestamp created_at
+    }
+
+    TEACHER {
+      bigint teacher_id PK
+      varchar teacher_no UK
+      varchar full_name
+      enum title
+      bigint department_id FK
+      smallint hire_year
+      varchar email UK
+      timestamp created_at
+    }
+
+    COURSE {
+      bigint course_id PK
+      varchar course_code UK
+      varchar course_name
+      bigint department_id FK
+      decimal credit
+      smallint total_hours
+      enum course_type
+      timestamp created_at
+    }
+
+    SECTION {
+      bigint section_id PK
+      bigint course_id FK
+      bigint teacher_id FK
+      char academic_year
+      enum semester
+      varchar section_no
+      int capacity
+      varchar room
+      varchar schedule_text
+      tinyint start_week
+      tinyint end_week
+      timestamp created_at
+    }
+
+    COURSE_PREREQUISITE {
+      bigint course_id PK, FK
+      bigint prerequisite_course_id PK, FK
+      decimal required_score
+      timestamp created_at
+    }
+
+    ENROLLMENT {
+      bigint enrollment_id PK
+      bigint student_id FK
+      bigint section_id FK
+      datetime enrolled_at
+      decimal score
+      enum status
+      tinyint attempt_no
+      varchar remarks
+    }
+
